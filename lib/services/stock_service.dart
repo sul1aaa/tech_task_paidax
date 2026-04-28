@@ -13,7 +13,6 @@ class StockService {
     if (response.statusCode == 200) {
       final List data = json.decode(response.body);
 
-      // find stock by ticker
       final stockJson = data.firstWhere((item) => item['ticker'] == ticker);
 
       return _mapToModel(stockJson);
